@@ -267,3 +267,42 @@ figcaption {
     gap: 0;
   }
 }
+
+/* Dark mode */
+[data-bs-theme="dark"] body {
+  background-color: #201c1e;
+  color: #f5eeee;
+}
+
+[data-bs-theme="dark"] .hero-copy,
+[data-bs-theme="dark"] .detail-hero {
+  background-color: #543342;
+}
+
+[data-bs-theme="dark"] .hero-visual,
+[data-bs-theme="dark"] .contact,
+[data-bs-theme="dark"] .project-info {
+  background-color: #49402b;
+}
+
+[data-bs-theme="dark"] .card {
+  background-color: #302b2b;
+  border-color: #5c5055;
+}
+
+[data-bs-theme="dark"] .card img {
+  background-color: #49402b;
+}
+
+[data-bs-theme="dark"] .number {
+  color: #f3a5bf;
+}
+
+[data-bs-theme="dark"] figcaption {
+  color: #cccccc;
+}
+
+[data-bs-theme="dark"] .site-header,
+[data-bs-theme="dark"] .site-footer {
+  border-color: #5c5055;
+}
