@@ -67,3 +67,15 @@ if (projectList) {
     savedCount.textContent = savedIds.length;
   });
 }
+
+// Show or hide the additional reflection text
+const moreText = document.querySelector("#moreText");
+const readMoreBtn = document.querySelector("#readMoreBtn");
+
+if (readMoreBtn && moreText) {
+  readMoreBtn.addEventListener("click", () => {
+    const isHidden = moreText.classList.toggle("d-none");
+    readMoreBtn.textContent = isHidden ? "Read More" : "Show Less";
+    readMoreBtn.setAttribute("aria-expanded", !isHidden);
+  });
+}
