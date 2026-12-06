@@ -207,9 +207,6 @@ img {
 }
 
 .content-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 30px;
   margin-bottom: 55px;
 }
 
@@ -244,13 +241,6 @@ figcaption {
 .project-info p {
   border-top: 1px solid #e6dca8;
   padding-top: 12px;
-}
-
-/* Desktop layout */
-@media (min-width: 768px) {
-  .content-grid {
-    grid-template-columns: 3fr 1fr;
-  }
 }
 
 /* Phone layout */
@@ -313,4 +303,20 @@ figcaption {
   background-color: #ffe2eb;
   color: #302b2b;
   border-color: #d85d87;
+}
+
+/* Custom design grid */
+.design-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.design-grid span {
+  padding: 10px;
+  background-color: #ffe2eb;
+  color: #302b2b;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 14px;
 }
