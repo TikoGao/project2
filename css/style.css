@@ -85,9 +85,6 @@ img {
 
 /* Homepage hero */
 .hero {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
   margin-top: 35px;
 }
 
@@ -257,10 +254,6 @@ figcaption {
 
 /* Desktop layout */
 @media (min-width: 768px) {
-  .hero {
-    grid-template-columns: 2fr 1fr;
-  }
-
   .content-grid {
     grid-template-columns: 3fr 1fr;
   }
