@@ -12,6 +12,7 @@
   --bs-theme-bg: #302b2b;
   --bs-theme-border: #302b2b;
   --bs-theme-contrast: #ffffff;
+  color: #ffffff;
 }
 
 /* Basic styles */
@@ -305,4 +306,11 @@ figcaption {
 [data-bs-theme="dark"] .site-header,
 [data-bs-theme="dark"] .site-footer {
   border-color: #5c5055;
+}
+
+/* Saved button */
+.save-btn.is-saved {
+  background-color: #ffe2eb;
+  color: #302b2b;
+  border-color: #d85d87;
 }
