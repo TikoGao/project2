@@ -27,7 +27,10 @@ function cardHTML(p) {
 
 // Display all project cards
 const projectList = document.querySelector("#projectList");
-projectList.innerHTML = projects.map(cardHTML).join("");
+
+if (projectList) {
+  projectList.innerHTML = projects.map(cardHTML).join("");
+}
 
 // Switch between light and dark mode
 const themeBtn = document.querySelector("#themeBtn");
@@ -44,22 +47,23 @@ themeBtn.addEventListener("click", () => {
 const savedIds = [];
 const savedCount = document.querySelector("#savedCount");
 
-projectList.addEventListener("click", event => {
-  const btn = event.target.closest(".save-btn");
-  if (!btn) return;
+if (projectList) {
+  projectList.addEventListener("click", event => {
+    const btn = event.target.closest(".save-btn");
+    if (!btn) return;
 
-  const id = Number(btn.dataset.id);
-  const isSaved = btn.classList.toggle("is-saved");
+    const id = Number(btn.dataset.id);
+    const isSaved = btn.classList.toggle("is-saved");
 
-  btn.textContent = isSaved ? "Saved" : "Save";
-  btn.setAttribute("aria-pressed", isSaved);
+    btn.textContent = isSaved ? "Saved" : "Save";
+    btn.setAttribute("aria-pressed", isSaved);
 
-  if (isSaved) {
-    savedIds.push(id);
-  } else {
-    savedIds.splice(savedIds.indexOf(id), 1);
-  }
+    if (isSaved) {
+      savedIds.push(id);
+    } else {
+      savedIds.splice(savedIds.indexOf(id), 1);
+    }
 
-  savedCount.textContent = savedIds.length;
-});
-
+    savedCount.textContent = savedIds.length;
+  });
+}
