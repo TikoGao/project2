@@ -1,18 +1,32 @@
-/* Bootstrap primary theme */
+/* Custom design tokens and Bootstrap primary theme */
 :root {
-  --bs-primary-bg: #302b2b;
-  --bs-primary-fg: #302b2b;
-  --bs-primary-fg-emphasis: #302b2b;
-  --bs-primary-border: #302b2b;
-  --bs-primary-focus-ring: #d85d87;
-  --bs-primary-contrast: #ffffff;
+  --color-background: #fffaf5;
+  --color-text: #302b2b;
+  --color-pink: #ffe2eb;
+  --color-yellow: #fff0bb;
+  --color-accent: #d85d87;
+  --color-border: #e4dddd;
+  --color-white: #ffffff;
+
+  --spacing: 20px;
+  --radius: 15px;
+
+  --font-heading: Georgia, serif;
+  --font-body: Arial, sans-serif;
+
+  --bs-primary-bg: var(--color-text);
+  --bs-primary-fg: var(--color-text);
+  --bs-primary-fg-emphasis: var(--color-text);
+  --bs-primary-border: var(--color-text);
+  --bs-primary-focus-ring: var(--color-accent);
+  --bs-primary-contrast: var(--color-white);
 }
 
 .btn-solid.theme-primary {
-  --bs-theme-bg: #302b2b;
-  --bs-theme-border: #302b2b;
-  --bs-theme-contrast: #ffffff;
-  color: #ffffff;
+  --bs-theme-bg: var(--color-text);
+  --bs-theme-border: var(--color-text);
+  --bs-theme-contrast: var(--color-white);
+  color: var(--color-white);
 }
 
 /* Basic styles */
@@ -22,14 +36,14 @@
 
 body {
   margin: 0;
-  background-color: #fffaf5;
-  color: #302b2b;
-  font-family: Arial, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
   line-height: 1.6;
 }
 
 h1, h2, h3 {
-  font-family: Georgia, serif;
+  font-family: var(--font-heading);
   font-style: normal;
 }
 
@@ -91,15 +105,15 @@ img {
 
 .hero-copy, .hero-visual {
   padding: 35px;
-  border-radius: 15px;
+  border-radius: var(--radius);
 }
 
 .hero-copy {
-  background-color: #ffe2eb;
+  background-color: var(--color-pink);
 }
 
 .hero-visual {
-  background-color: #fff0bb;
+  background-color: var(--color-yellow);
 }
 
 .hero h1 {
@@ -156,7 +170,7 @@ img {
 }
 
 .number {
-  color: #d85d87;
+  color: var(--color-accent);
   font-size: 23px;
   font-weight: bold;
   margin: 0;
@@ -182,13 +196,13 @@ img {
 }
 
 .site-footer {
-  border-top: 1px solid #e4dddd;
+  border-top: 1px solid var(--color-border);
 }
 
 .footer-inner {
   display: flex;
   justify-content: space-between;
-  gap: 20px;
+  gap: var(--spacing);
   padding: 20px 0;
   font-size: 14px;
 }
@@ -319,4 +333,38 @@ figcaption {
   border-radius: 8px;
   text-align: center;
   font-size: 14px;
+}
+
+/* Contact form */
+.contact-form {
+  background-color: white;
+  border: 1px solid #e4dddd;
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 35px;
+}
+
+.contact-form h2 {
+  margin-bottom: 25px;
+}
+
+#charCount {
+  text-align: right;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+#confirmBox {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #ffe2eb;
+  color: #302b2b;
+  border-radius: 8px;
+}
+
+/* Contact form dark mode */
+[data-bs-theme="dark"] .contact-form {
+  background-color: #302b2b;
+  color: #f5eeee;
+  border-color: #5c5055;
 }

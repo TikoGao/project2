@@ -1,5 +1,8 @@
 // Create a card for each portfolio project
 function cardHTML(p) {
+  const detailLink = p.id <= 2 ? "detail.html" : p.image;
+  const linkText = p.id <= 2 ? "View Case Study" : "View Design";
+
   return `
     <div class="col-12 md:col-6 lg:col-4">
       <article class="card h-100">
@@ -13,7 +16,7 @@ function cardHTML(p) {
           <p>${p.course} · ${p.category}</p>
 
           <p>${p.description}</p>
-
+           <a class="card-link" href="detail.html">Details</a>
           <button type="button"
             class="btn-solid theme-primary mt-auto save-btn"
             data-id="${p.id}"
@@ -77,5 +80,33 @@ if (readMoreBtn && moreText) {
     const isHidden = moreText.classList.toggle("d-none");
     readMoreBtn.textContent = isHidden ? "Read More" : "Show Less";
     readMoreBtn.setAttribute("aria-expanded", !isHidden);
+  });
+}
+
+// Update the message character counter
+const message = document.querySelector("#message");
+const charCount = document.querySelector("#charCount");
+
+if (message && charCount) {
+  message.addEventListener("input", () => {
+    charCount.textContent = `${message.value.length} / 500 characters`;
+  });
+}
+
+// Handle contact form submission
+const contactForm = document.querySelector("#contactForm");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const firstName = document.querySelector("#firstName");
+    const confirmBox = document.querySelector("#confirmBox");
+
+    confirmBox.textContent = `Thanks, ${firstName.value}! Your form has been completed successfully.`;
+    confirmBox.classList.remove("d-none");
+
+    contactForm.reset();
+    charCount.textContent = "0 / 500 characters";
   });
 }
