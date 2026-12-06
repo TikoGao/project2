@@ -1,3 +1,19 @@
+/* Bootstrap primary theme */
+:root {
+  --bs-primary-bg: #302b2b;
+  --bs-primary-fg: #302b2b;
+  --bs-primary-fg-emphasis: #302b2b;
+  --bs-primary-border: #302b2b;
+  --bs-primary-focus-ring: #d85d87;
+  --bs-primary-contrast: #ffffff;
+}
+
+.btn-solid.theme-primary {
+  --bs-theme-bg: #302b2b;
+  --bs-theme-border: #302b2b;
+  --bs-theme-contrast: #ffffff;
+}
+
 /* Basic styles */
 * {
   box-sizing: border-box;
@@ -32,37 +48,39 @@ img {
 
 /* Header */
 .site-header {
-  background-color: white;
   border-bottom: 1px solid #e4dddd;
 }
 
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 18px 0;
+.navbar > .container-fluid {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
-.brand {
+.navbar-brand {
   font-size: 24px;
   font-weight: bold;
   text-decoration: none;
 }
 
-.nav-links {
-  display: flex;
-  gap: 25px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.nav-links a {
-  text-decoration: none;
-}
-
-.nav-links a:hover {
+.nav-link:hover,
+.nav-link.active {
   text-decoration: underline;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.saved-badge {
+  background-color: #ffe2eb;
+  color: #302b2b;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
 }
 
 /* Homepage hero */
@@ -250,15 +268,6 @@ figcaption {
 
 /* Phone layout */
 @media (max-width: 600px) {
-  .navbar {
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .nav-links {
-    gap: 18px;
-  }
-
   .hero h1, .detail-hero h1 {
     font-size: 35px;
   }
