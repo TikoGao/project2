@@ -1,8 +1,5 @@
 // Create a card for each portfolio project
 function cardHTML(p) {
-  const detailLink = p.id <= 2 ? "detail.html" : p.image;
-  const linkText = p.id <= 2 ? "View Case Study" : "View Design";
-
   return `
     <div class="col-12 md:col-6 lg:col-4">
       <article class="card h-100">
